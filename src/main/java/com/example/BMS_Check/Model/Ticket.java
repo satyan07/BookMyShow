@@ -1,11 +1,14 @@
 package com.example.BMS_Check.Model;
 
+import java.util.List;
+
 import com.example.BMS_Check.Enums.TicketStatus;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -18,8 +21,8 @@ public class Ticket extends BaseModel{
     @ManyToOne
     private Person person;
 
-    @ManyToOne
-    private ShowSeat showSeat;
+    @OneToMany(mappedBy = "ticket")
+    private List<ShowSeat> showSeat;
 
     @ManyToOne
     private Show show;

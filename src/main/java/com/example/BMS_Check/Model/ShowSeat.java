@@ -1,8 +1,10 @@
 package com.example.BMS_Check.Model;
 
 import java.util.List;
+import java.util.Optional;
 
 import com.example.BMS_Check.Enums.SeatStatus;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -27,7 +29,7 @@ public class ShowSeat extends BaseModel{
     @Enumerated(EnumType.ORDINAL)
     private SeatStatus  seatStatus;
 
-    @OneToMany(mappedBy = "showSeat")
-    private List<Ticket> ticket;
+    @ManyToOne
+    private Ticket ticket;
 
 }

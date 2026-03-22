@@ -11,6 +11,8 @@ public interface CacheService {
 
     void delete(String key);
 
+    void deleteAll();
+
     public void getAllKeysAndValues();
 
 }

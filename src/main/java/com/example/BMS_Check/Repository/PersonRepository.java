@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 import com.example.BMS_Check.Model.Person;
 
 @Repository
-public interface UserRepository extends JpaRepository<Person, Long>{
+public interface PersonRepository extends JpaRepository<Person, Long>{
+    Person findById(long id);
 
 }

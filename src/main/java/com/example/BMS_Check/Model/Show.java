@@ -4,6 +4,8 @@ package com.example.BMS_Check.Model;
 import java.util.Date;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
@@ -20,11 +22,11 @@ public class Show extends BaseModel{
     @ManyToOne
     private Movie movie;
 
-    @ManyToOne
+    @ManyToOne 
     private Auditorium auditorium;
 
-    @OneToMany (mappedBy = "show")
-    private List<ShowSeat> showSeat;
+    // @OneToMany (mappedBy = "show")
+    // private List<ShowSeat> showSeat;
 
 
 

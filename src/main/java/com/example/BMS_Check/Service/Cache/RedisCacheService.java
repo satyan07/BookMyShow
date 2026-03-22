@@ -1,22 +1,23 @@
 package com.example.BMS_Check.Service.Cache;
 
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
 @Service
-public class RedisService implements CacheService {
+public class RedisCacheService implements CacheService {
 
     private final StringRedisTemplate stringRedisTemplate;
 
-    public RedisService(StringRedisTemplate stringRedisTemplate) {
+    public RedisCacheService(StringRedisTemplate stringRedisTemplate) {
         this.stringRedisTemplate = stringRedisTemplate;
     }
 
     @Override
     public void acquireLock(String key, Object value) {
-        stringRedisTemplate.opsForValue().setIfAbsent(key, (String)value);
+        stringRedisTemplate.opsForValue().setIfAbsent(key, (String)value, 2, TimeUnit.MINUTES);
     }
 
     @Override
@@ -27,6 +28,10 @@ public class RedisService implements CacheService {
     @Override
     public void delete(String key) {
         stringRedisTemplate.delete(key);
+    }
+
+    public void deleteAll(){
+        stringRedisTemplate.delete(stringRedisTemplate.keys("*"));
     }
 
     @Override

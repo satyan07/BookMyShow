@@ -14,7 +14,7 @@ public class Movie extends BaseModel {
     private String name;
 
 
-    @OneToMany(mappedBy = "movie")
-    List<Show> shows;
+    // @OneToMany(mappedBy = "movie")
+    // List<Show> shows;
 
 }
